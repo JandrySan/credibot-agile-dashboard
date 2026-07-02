@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrediBot Agile Board</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Proyecto Integrador · Modelado Ágil de Software</p>
+      <h1>CrediBot Agile Board</h1>
+      <p>Entregable 1: Planificación y gestión ágil del agente conversacional de créditos por WhatsApp.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="docs/Entregable_1_CrediBot.docx" download>Descargar Word</a>
+      <button class="btn" onclick="window.print()">Guardar PDF</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#dashboard">Dashboard</a><a href="#vision">Visión</a><a href="#backlog">Product Backlog</a><a href="#kanban">Sprint Board</a><a href="#planning">Sprint Planning</a><a href="#historias">Historias</a><a href="#cambio">Cambio</a><a href="#riesgos">Riesgos</a><a href="#database">PostgreSQL</a>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="section">
+      <h2>Dashboard inicial</h2>
+      <div class="cards">
+        <article><span id="totalStories">20</span><p>Total historias</p></article>
+        <article><span id="sprint1Count">7</span><p>Sprint 1</p></article>
+        <article><span id="sprint2Count">8</span><p>Sprint 2</p></article>
+        <article><span id="backlogCount">5</span><p>Backlog</p></article>
+        <article><span id="totalSp">72</span><p>Story Points</p></article>
+        <article><span>Sí</span><p>Cambio gestionado</p></article>
+      </div>
+      <div class="grid two">
+        <div class="panel"><h3>Distribución por sprint</h3><canvas id="sprintChart"></canvas></div>
+        <div class="panel"><h3>Distribución por prioridad</h3><canvas id="priorityChart"></canvas></div>
+      </div>
+    </section>
+
+    <section id="vision" class="section grid two">
+      <div class="panel">
+        <h2>Visión del producto</h2>
+        <p><strong>CrediBot</strong> reduce el tiempo de atención al cliente automatizando la precalificación de créditos por WhatsApp, manteniendo una experiencia conversacional natural por texto o voz y una ruta de atención humana.</p>
+        <h3>Alcance del MVP</h3>
+        <p>Conversación por WhatsApp, precalificación, registro de conversación, soporte de voz y derivación a asesor humano.</p>
+      </div>
+      <div class="panel">
+        <h2>Roles Scrum</h2>
+        <ul class="clean">
+          <li><strong>Product Owner:</strong> prioriza el valor del producto.</li>
+          <li><strong>Scrum Master:</strong> facilita ceremonias y elimina bloqueos.</li>
+          <li><strong>Developers:</strong> construyen, prueban y documentan el MVP.</li>
+        </ul>
+        <h3>Épicas</h3>
+        <p>EP-01 Gestión Conversacional · EP-02 Precalificación de Crédito · EP-03 Gestión del Estado de Conversación · EP-04 Asesor Humano · EP-05 Administración y Reportes.</p>
+      </div>
+    </section>
+
+    <section id="backlog" class="section">
+      <h2>Product Backlog</h2>
+      <div class="filters">
+        <select id="filterSprint"><option value="">Todos los sprints</option></select>
+        <select id="filterPriority"><option value="">Todas las prioridades</option></select>
+        <select id="filterEpic"><option value="">Todas las épicas</option></select>
+        <select id="filterStatus"><option value="">Todos los estados</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Historia de usuario</th><th>Épica</th><th>SP</th><th>Prioridad</th><th>Sprint</th><th>Estado</th><th>Notas</th></tr></thead>
+          <tbody id="backlogTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="kanban" class="section">
+      <h2>Sprint Board tipo Kanban</h2>
+      <div class="kanban" id="kanbanBoard"></div>
+    </section>
+
+    <section id="planning" class="section grid two">
+      <div class="document panel">
+        <h2>Sprint Planning · Sprint 1</h2>
+        <p><strong>Sprint Goal:</strong> permitir una precalificación completa mediante texto.</p>
+        <p><strong>Capacidad:</strong> 23 SP.</p>
+        <p><strong>Historias seleccionadas:</strong> US-01 a US-07.</p>
+        <p><strong>Justificación:</strong> son las historias mínimas para validar el flujo principal del negocio.</p>
+        <p><strong>Pregunta de cierre:</strong> ¿el cliente puede iniciar, entregar datos y recibir resultado?</p>
+      </div>
+      <div class="document panel">
+        <h2>Sprint Planning · Sprint 2</h2>
+        <p><strong>Sprint Goal:</strong> incorporar voz, derivación a asesor y almacenamiento del historial.</p>
+        <p><strong>Capacidad:</strong> 31 SP.</p>
+        <p><strong>Historias seleccionadas:</strong> US-08, US-09, US-10, US-11, US-12, US-14, US-17 y US-18.</p>
+        <p><strong>Definition of Done:</strong> código integrado, pruebas exitosas, documentación actualizada, PO aprueba y despliegue de prueba.</p>
+      </div>
+    </section>
+
+    <section id="historias" class="section">
+      <h2>Historias de usuario detalladas</h2>
+      <div id="storyCards" class="story-grid"></div>
+    </section>
+
+    <section id="cambio" class="section">
+      <h2>Cambio de requisito gestionado</h2>
+      <div class="change-grid">
+        <div class="before"><h3>Antes</h3><p>CrediBot solo atiende solicitudes por texto.</p></div>
+        <div class="after"><h3>Después</h3><p>CrediBot recibe notas de voz y también puede responder en audio.</p></div>
+        <div class="reestimate"><h3>Reestimación</h3><p>US-08: 5 SP · US-09: 5 SP · Sprint 2 actualizado.</p></div>
+      </div>
+    </section>
+
+    <section id="riesgos" class="section grid two">
+      <div class="panel"><h2>Riesgos</h2><ul><li>Cambios en APIs de WhatsApp.</li><li>Problemas con servicios de voz.</li><li>Retrasos por integración.</li><li>Disponibilidad del equipo.</li></ul></div>
+      <div class="panel"><h2>Evidencias previstas</h2><ul><li>Capturas del tablero.</li><li>Historial de commits.</li><li>Actas de planning, review y retrospectiva.</li><li>Backlog actualizado con cambio de requisito.</li></ul></div>
+    </section>
+
+    <section id="database" class="section">
+      <h2>Base de datos PostgreSQL propuesta</h2>
+      <p>La primera versión visual usa JSON. Después se conecta a PostgreSQL con estas tablas base.</p>
+      <pre><code>users(id, whatsapp_number, name, created_at)
+conversations(id, user_id, status, current_state, created_at)
+messages(id, conversation_id, direction, type, content, audio_url, created_at)
+credit_requests(id, user_id, amount, term_months, income, result, created_at)
+handoffs(id, conversation_id, advisor_id, status, requested_at)
+agile_user_stories(id, title, epic, story_points, priority, sprint, status)</code></pre>
+    </section>
+  </main>
+
+  <footer>CrediBot Agile Board · Entregable 1 · ULEAM</footer>
+  <div id="modal" class="modal hidden"><div class="modal-content"><button onclick="closeModal()" class="close">×</button><div id="modalBody"></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
